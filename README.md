@@ -1,70 +1,40 @@
-# 🚀 AI Hiring Intelligence Platform
+# Resume Evidence Explorer V2
 
-An advanced **AI-powered resume screening and hiring intelligence platform** built using **FastAPI + Streamlit**.
+A self-contained **Python + Streamlit** resume/JD *text-evidence exploration* demo. Replaces invented ATS/hiring scores and random percentages from the original repo with reproducible skill mentions, excerpts, and TF-IDF shared terms.
 
-This project helps recruiters and hiring teams:
-- parse resumes automatically
-- generate ATS scores
-- compare resume fit with job descriptions
-- visualize skill strength
-- provide recruiter-ready hiring insights
-- download hiring reports
+## Features
+- PDF, DOCX, TXT upload, or fictional example (no upload needed)
+- Deterministic canonical skill mention extraction with aliases and boundaries
+- Job terms present in resume, not mentioned, and extra resume mentions
+- Redacted context excerpts, lexical overlap via TF-IDF (1–2-grams)
+- Clear method/limitations and sanitized JSON report
+- Optional local-only FastAPI `/api/explore` and `/health` endpoints
+- All processing local in the Streamlit Python process; no third-party LLM/API
 
----
+## Limitations and privacy
+This is **not a validated applicant screening, ATS, suitability, fairness or hiring decision tool**. Skill mentions do not establish experience; keywords may be misleading, missed or negated. **No candidate ranking or recommendation**. Uploading real resumes to an online Streamlit instance sends personal data to that hosting provider even though this app does not persist files in a database. Use fictional/test resumes for the public demo. Redaction masks common emails, phones and URLs, but **does not guarantee anonymity**. No raw uploads are exported by default.
 
-## ✨ Features
-- 📄 Resume PDF parsing
-- 🎯 ATS scoring engine
-- 🧠 JD matching logic
-- 📊 Skill strength visualization
-- 💡 Recruiter insights
-- 📥 Hiring report download
-- 🌙 Premium dark dashboard UI
-- ⚡ FastAPI backend API
-- 🎨 Streamlit interactive frontend
-
----
-
-## 📸 Screenshots
-
-### 🔹 Upload + Dashboard
-<img width="100%" src="screenshots/dashboard-home.png"/>
-
-### 🔹 ATS + Candidate Overview
-<img width="100%" src="screenshots/ats-dashboard.png"/>
-
-### 🔹 Skill Analysis
-<img width="100%" src="screenshots/skill-analysis.png"/>
-
-### 🔹 Recruiter Insights
-<img width="100%" src="screenshots/recruiter-insights.png"/>
-
-### 🔹 API Swagger
-<img width="100%" src="screenshots/api-docs.png"/>
-
----
-
-## 🛠 Tech Stack
-- **Frontend:** Streamlit
-- **Backend:** FastAPI
-- **Visualization:** Plotly
-- **PDF Parsing:** pdfplumber
-- **Language:** Python
-- **Data Handling:** Pandas
-- **Deployment Ready:** Streamlit Cloud / Render
-
----
-
-## 📂 Project Structure
+## Mac quick start
 ```bash
-Ai-resume-screening/
-│
-├── backend/
-│   └── main.py
-│
-├── frontend/
-│   └── app.py
-│
-├── sample_resume_muhammed_ansar_demo.pdf
-├── requirements.txt
-└── README.md
+cd ~/Downloads/AI_Resume_Explorer_V2
+bash scripts/start_mac.sh
+```
+Open the printed localhost URL. To test:
+```bash
+source .venv/bin/activate
+pip install -r requirements-dev.txt
+pytest -q
+```
+Optional API (local development, not public production):
+```bash
+PYTHONPATH=. uvicorn api.main:app --host 127.0.0.1 --port 8000
+```
+
+## Streamlit Community Cloud
+Repository: `xansar1/Ai-resume-screening`, branch: `main`, main file: `app.py`. No keys or secrets are needed.
+
+## Earlier version
+The first version on `main` showed invented ATS scores and was replaced by this one. It remains in the Git history.
+
+## Validation
+`python -m pytest -q`; `python -m py_compile app.py resume_explorer/engine.py api/main.py`.
